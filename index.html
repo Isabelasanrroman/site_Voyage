@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voyager — Agência de viagens</title>
+<style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background:#fff;
+      color:#fff;
+    }
+    .hero{
+      position:relative;
+      width:100%;
+      min-height:560px;
+      height:80vh;
+      max-height:760px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;inset:0;
+      background-image:url('imagem 2.PNG'); /* imagem do navio */
+      background-size:cover;
+      background-position:center;
+      z-index:0;
+    }
+    nav{
+      position:relative;
+      z-index:5;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px 40px;
+      gap:40px;
+    }
+    .logo{
+      position:absolute;
+      left:40px;
+      font-weight:800;
+      font-size:28px;
+      letter-spacing:1px;
+      color:#ffffff;
+    }
+    .menu{
+      display:flex;
+      gap:30px;
+      align-items:center;
+    }
+    .menu a{
+      text-decoration:none;
+      color:#ffffff;
+      font-weight:600;
+    }
+    .menu-btn{
+      position:absolute;
+      right:40px;
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+    }
+    .menu-btn span{
+      width:25px;
+      height:3px;
+      background:#fff;
+    }
+    .title-wrap{
+      position:relative;
+      z-index:3;
+      margin-top:40px;
+      text-align:center;
+    }
+    .title-big{
+      font-size:120px;
+      line-height:0.8;
+      font-weight:900;
+      color:#ffffff;
+      margin-bottom:6px;
+      text-transform:uppercase;
+      text-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+    .title-outline{
+      font-size:120px;
+      line-height:0.8;
+      font-weight:900;
+      -webkit-text-stroke:6px rgba(255,255,255,0.95);
+      color:transparent;
+      margin-left:-4px;
+      text-shadow:0 6px 18px rgba(0,0,0,0.25);
+    }
+    .subtitle{
+      position:absolute;
+      left:42px;
+      bottom:34px;
+      z-index:5;
+      font-family: 'Brush Script MT', 'Pacifico', cursive;
+      font-size:40px;
+      color:#ffffff;
+      text-shadow:0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    /* Botões circulares */
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 50px 20px;
+      background-color: #fff;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .botoes.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .botao {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #333;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .botao img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      padding: 15px;
+      background: white;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      margin-bottom: 10px;
+      transition: background-color 0.3s ease;
+    }
+    .botao.ativo img {
+      background-color: #5d94b3;
+    }
+    .botao.ativo span {
+      color: #5d94b3;
+      font-weight: bold;
+    }
+
+    .conteudo {
+      display: none;
+      background: #f5f7fa;
+      padding: 40px 20px;
+      animation: fadeIn 0.5s ease;
+    }
+    .conteudo.ativo {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+   
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 15px;
+      color: #333;
+    }
+    .tag {
+      display: inline-block;
+      background: #5d94b3;
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+    .preco-antigo {
+      text-decoration: line-through;
+      color: #888;
+      font-size: 14px;
+    }
+    .preco {
+      color: #004080;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    .saiba-mais {
+      display: block;
+      color: #004080;
+      font-size: 14px;
+      margin-top: 5px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <nav>
+    <div class="logo">VOYAGER</div>
+    <div class="menu">
+      <li><a href="inicio.html">Início</a></li>
+      <li><a href="sobre.html">Sobre nós</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </div>
+    <div class="menu-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="title-wrap">
+    <div class="title-big">VOYA</div>
+    <div class="title-outline">GER</div>
+  </div>
+
+  <div class="subtitle">Agência de viagens</div>
+</div>
+
+
+<div class="botoes" id="secaoBotoes">
+  <div class="botao" data-conteudo="voo">
+    <img src="voo2.PNG" alt="Voo">
+    <span>Voo</span>
+  </div>
+  <div class="botao" data-conteudo="hospedagem">
+    <img src="hospedagem2.PNG" alt="Hospedagem">
+    <span>Hospedagem</span>
+  </div>
+  <div class="botao" data-conteudo="pacotes">
+    <img src="acotes2.PNG" alt="Pacotes">
+    <span>Pacotes</span>
+  </div>
+  <div class="botao" data-conteudo="passeios">
+    <img src="passeio2.PNG" alt="Passeios">
+    <span>Passeios</span>
+  </div>
+  <div class="botao" data-conteudo="cruzeiros">
+    <img src="cruzeiro2.PNG" alt="Cruzeiros">
+    <span>Cruzeiros</span>
+  </div>
+  <div class="botao" data-conteudo="carro">
+    <img src="carro2.PNG" alt="Carro">
+    <span>Carro</span>
+  </div>
+</div>
+
+
+<div id="conteudo-pacotes" class="conteudo">
+  <h2 style="text-align:center; color:#333; margin-bottom:20px;">PACOTES PROMOCIONAIS PARA OS MELHORES DESTINOS</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="dubai2.PNG" alt="Dubai">
+      <div class="card-body">
+        <div class="tag">PACOTES</div>
+        <p>Voo + Hospedagem<br>10 dias / 9 noites</p>
+        <p class="preco-antigo">R$ 6.499,00</p>
+        <p class="preco">R$ 5.799,00</p>
+        <small>por pessoa</small>
+        <a href="#" class="saiba-mais">SAIBA MAIS</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="londres2.PNG" alt="Londres">
+      <div class="card-body">
+        <div class="tag">PACOTES</div>
+        <p>Voo + Hospedagem<br>8 dias / 7 noites</p>
+        <p class="preco-antigo">R$ 6.299,00</p>
+        <p class="preco">R$ 5.499,00</p>
+        <small>por pessoa</small>
+        <a href="#" class="saiba-mais">SAIBA MAIS</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="grecia2.PNG" alt="Grécia">
+      <div class="card-body">
+        <div class="tag">PACOTES</div>
+        <p>Voo + Hospedagem<br>8 dias / 7 noites</p>
+        <p class="preco-antigo">R$ 5.799,00</p>
+        <p class="preco">R$ 4.999,00</p>
+        <small>por pessoa</small>
+        <a href="#" class="saiba-mais">SAIBA MAIS</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="brasil2.PNG" alt="Brasil">
+      <div class="card-body">
+        <div class="tag">PACOTES</div>
+        <p>Voo + Hospedagem<br>15 dias / 14 noites</p>
+        <p class="preco-antigo">R$ 3.499,00</p>
+        <p class="preco">R$ 2.799,00</p>
+        <small>por pessoa</small>
+        <a href="#" class="saiba-mais">SAIBA MAIS</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="conteudo-voo" class="conteudo">
+  <h2 style="text-align:center; color:#333;">Promoções de Voos</h2>
+  <p style="text-align:center; color:#333;">Aqui você pode colocar promoções de voos...</p>
+</div>
+
+<div id="conteudo-hospedagem" class="conteudo">
+  <h2 style="text-align:center; color:#333;">Hospedagens em Oferta</h2>
+</div>
+
+<script>
+
+  const botoesSecao = document.getElementById('secaoBotoes');
+  window.addEventListener('scroll', () => {
+    const posicao = botoesSecao.getBoundingClientRect().top;
+    if (posicao < window.innerHeight - 50) {
+      botoesSecao.classList.add('visivel');
+    }
+  });
+
+  const botoes = document.querySelectorAll('.botao');
+  const conteudos = document.querySelectorAll('.conteudo');
+
+  botoes.forEach(botao => {
+    botao.addEventListener('click', () => {
+     
+      botoes.forEach(b => b.classList.remove('ativo'));
+      botao.classList.add('ativo');
+
+      conteudos.forEach(c => c.classList.remove('ativo'));
+      const idConteudo = 'conteudo-' + botao.dataset.conteudo;
+      const conteudo = document.getElementById(idConteudo);
+      if (conteudo) conteudo.classList.add('ativo');
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
